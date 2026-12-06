@@ -3,8 +3,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from lifelines import CoxPHFitter, KaplanMeierFitter
 
-df = pd.read_csv("../../data/result6/source/gse190113_cox_original_data.csv")
-features = ["Immune","CellCycle","Translation_Ribosome","Stress","Exhausted","Cytotoxicity"]
+df = pd.read_csv("../Pydata/gse190113_cox_original_data.csv")
+
+# 上游 ssGSEA 打分表沿用旧列名（Immune / Stress），此处映射为修订后的功能程序命名
+df = df.rename(columns={"Immune": "Antigen_Presentation", "Stress": "Proteostasis"})
+
+features = ["Antigen_Presentation","CellCycle","Translation_Ribosome","Proteostasis","Exhausted","Cytotoxicity"]
 time_col, event_col = "diagnosis_survival_period", "survival"
 horizons = [5, 10, 15]  
 
@@ -58,5 +62,5 @@ plt.gca().spines["bottom"].set_linewidth(6)
 plt.gca().spines["left"].set_linewidth(6)
 plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["top"].set_visible(False)
-plt.savefig("../../figure/result6/Cox校准曲线（补充图1C）.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/Cox校准曲线（补充图1C）.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()

@@ -1,4 +1,6 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+
+# setwd("The actual code path")
 
 rm(list = ls())
 
@@ -9,12 +11,12 @@ library(dplyr)
 library(tibble)
 library(pheatmap)
 
-raw_data <- read.csv("E:/工作/论文/黑色素瘤/code/MelanomaAMCM/MelanomaAMCM/data/result3/source/GSE190113_final_data.csv", , stringsAsFactors = FALSE)
+raw_data <- read.csv("../Pydata/GSE190113_final_data.csv", , stringsAsFactors = FALSE)
 labels <- raw_data$label
 expr_data <- raw_data[, -1]
 rownames(expr_data) <- paste0("Sample", seq_len(nrow(expr_data)))
 
-gene_set_df <- read.csv("../../result2/data/source/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
+gene_set_df <- read.csv("../../Result2/Rdata/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
 gene_modules <- list()
 for (term in unique(gene_set_df$Description)) {
   genes <- gene_set_df %>% filter(Description == term) %>% pull(geneID)
@@ -46,7 +48,7 @@ ssgsea_scores_t <- as.data.frame(t(ssgsea_scores))
 ssgsea_scores_t$label <- labels
 rownames(ssgsea_scores_t) <- rownames(expr_data)
 
-write.csv(ssgsea_scores_t, "../data/result/ssgsea_bulk_scores_with_label.csv", row.names = TRUE)
+write.csv(ssgsea_scores_t, "../Rdata/ssgsea_bulk_scores_with_label.csv", row.names = TRUE)
 
 
 heatmap_matrix <- ssgsea_scores_t[, setdiff(colnames(ssgsea_scores_t), "label")]
@@ -98,5 +100,5 @@ label_table <- data.frame(
 
 label_table$Group <- ifelse(label_table$label == 1, "AM", "CM")
 
-write.csv(heatmap_matrix_df, "../data/result/ssgsea_bulk_heatmap_matrix.csv", row.names = TRUE)
-write.csv(label_table, "../data/result/bulk数据打分后样本和标签的对应关系.csv", row.names = FALSE)
+write.csv(heatmap_matrix_df, "../Rdata/ssgsea_bulk_heatmap_matrix.csv", row.names = TRUE)
+write.csv(label_table, "../Rdata/bulk数据打分后样本和标签的对应关系.csv", row.names = FALSE)

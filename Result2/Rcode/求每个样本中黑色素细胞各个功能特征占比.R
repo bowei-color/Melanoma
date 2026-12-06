@@ -1,5 +1,6 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
+# setwd("The actual code path")
 
 rm(list = ls())
 
@@ -7,7 +8,7 @@ library(Seurat)
 library(dplyr)
 
 
-seurat_obj <- readRDS("../data/source/melanocyte_subgroup_clusters.rds")
+seurat_obj <- readRDS("../Rdata/melanocyte_subgroup_clusters.rds")
 
 
 
@@ -24,6 +25,6 @@ celltype_percentage$sample <- as.character(celltype_percentage$sample)
 
 
 # 保存结果到 CSV 文件
-write.csv(celltype_percentage, "../data/result/各样本中各黑色素细胞功能特征占比.csv", row.names = FALSE)
+write.csv(celltype_percentage, "../Rdata/各样本中各黑色素细胞功能特征占比.csv", row.names = FALSE)
 
 

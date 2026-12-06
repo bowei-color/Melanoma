@@ -10,9 +10,9 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/data/result/Adjusted_ssGSEA_Matrix.csv")
-go_route_data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode//result2/data/source/代表性功能通路_用于ssGSEA.csv")
-sample_label_map = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3//data/result/bulk数据打分后样本和标签的对应关系.csv")
+data = pd.read_csv("../Rdata/ssGSEA_Matrix.csv")
+go_route_data = pd.read_csv("../../Result2/Rdata/代表性功能通路_用于ssGSEA.csv")
+sample_label_map = pd.read_csv("../Rdata/bulk数据打分后样本和标签的对应关系.csv")
 
 
 
@@ -52,5 +52,5 @@ plt.gca().spines['right'].set_linewidth(4)
 plt.gca().spines['top'].set_linewidth(4)
 plt.gca().spines['bottom'].set_linewidth(4)
 plt.legend(handles[:2], labels[:2], title='', loc='upper right', fontsize=50, bbox_to_anchor=(0.25, 0.25))
-plt.savefig("../../figure/result3/bulk数据的四个功能特征评分分布箱线图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/bulk数据的四个功能特征评分分布箱线图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()

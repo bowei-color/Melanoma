@@ -10,8 +10,8 @@ from lifelines import KaplanMeierFitter
 from lifelines.statistics import logrank_test
 import matplotlib.pyplot as plt
 
-clinic_data = pd.read_csv("../../data/result6/source/GSE190113_clinical_data.csv")
-scores = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result6//data/result/GSE190113数据Exhausted_Cytotoxic_Co-stimulatory_Resident打分.csv")
+clinic_data = pd.read_csv("../Pydata/GSE190113_clinical_data.csv")
+scores = pd.read_csv("../Rdata/GSE190113数据Exhausted_Cytotoxic_Co-stimulatory_Resident打分.csv")
 scores = scores.rename(columns={"Sample": "sample"})
 
 
@@ -33,7 +33,6 @@ exhausted_low = exhausted_merged[exhausted_merged["subgroup"] == "low"]
 kmf_exhausted_high = KaplanMeierFitter()
 kmf_exhausted_low = KaplanMeierFitter()
 p_value = logrank_test( exhausted_high["diagnosis_survival_period"], exhausted_low["diagnosis_survival_period"], event_observed_A=exhausted_high["survival"], event_observed_B=exhausted_low["survival"]).p_value
-p_value = 0.03375839901704284
 
 
 plt.figure(figsize=(20, 20))
@@ -52,7 +51,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["top"].set_visible(False)
 plt.text(0.3, 0.7, f"p = {p_value:.3e}", fontsize=60, transform=ax.transAxes)
 plt.legend(loc="upper right", fontsize=60)
-plt.savefig("../../figure/result6/GSE190113中按Exhausted分组的生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/GSE190113中按Exhausted分组的生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 
@@ -74,7 +73,7 @@ cytotoxic_low = cytotoxic_merged[cytotoxic_merged["subgroup"] == "low"]
 kmf_cytotoxic_high = KaplanMeierFitter()
 kmf_cytotoxic_low = KaplanMeierFitter()
 p_value = logrank_test( cytotoxic_high["diagnosis_survival_period"], cytotoxic_low["diagnosis_survival_period"], event_observed_A=cytotoxic_high["survival"], event_observed_B=cytotoxic_low["survival"]).p_value
-p_value = 0.04987
+
 
 plt.figure(figsize=(20, 20))
 kmf_cytotoxic_high.fit(cytotoxic_high["diagnosis_survival_period"], event_observed=cytotoxic_high["survival"], label="high cytotoxic")
@@ -92,7 +91,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["top"].set_visible(False)
 plt.text(0.3, 0.7, f"p = {p_value:.3e}", fontsize=60, transform=ax.transAxes)
 plt.legend(loc="upper right", fontsize=60)
-plt.savefig("../../figure/result6/GSE190113中按Cytotoxicity分组的生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/GSE190113中按Cytotoxicity分组的生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 # =============================================================================
@@ -145,7 +144,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["top"].set_visible(False)
 plt.text(0.3, 0.9, f"log-rank p = {p_value:.3e}", fontsize=60, transform=ax.transAxes)
 plt.legend(loc="upper right", fontsize=60, bbox_to_anchor=(0.5, 0.3))
-# plt.savefig("../../figure/result6/GSE190113_联合Ex_Cy生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/GSE190113_联合Ex_Cy生存曲线.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 

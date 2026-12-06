@@ -11,7 +11,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/AM和CMCD8+T细胞的时序密度分布曲线数据.csv")
+data = pd.read_csv("../Rdata/AM和CMCD8+T细胞的时序密度分布曲线数据.csv")
 
 plt.figure(figsize=(30, 20))
 for grp, color in zip(['AM', 'CM'], ['#f8766d', '#00bfc4']):
@@ -27,5 +27,5 @@ plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['left'].set_linewidth(8)
 plt.gca().spines['bottom'].set_linewidth(8)
 plt.legend(title="",  fontsize=60, loc="upper left")
-plt.savefig("../../figure/result5/AM和CM的CD8+T细胞时序密度分布曲线图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+plt.savefig("../Figure/AM和CM的CD8+T细胞时序密度分布曲线图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()

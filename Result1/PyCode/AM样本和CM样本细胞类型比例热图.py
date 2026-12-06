@@ -10,7 +10,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result1/data/result/每个样本中各细胞类型的细胞数量.csv")
+data = pd.read_csv("../Rdata/每个样本中各细胞类型的细胞数量.csv")
 data["sample"] = data["sample"].str.replace(r"^.*?_", "", regex=True)
 data = data.set_index('sample')
 data_prop = data.div(data.sum(axis=1), axis=0)
@@ -38,7 +38,7 @@ g.cax.tick_params(length=20, width=6, labelsize=60)
 g.ax_col_dendrogram.text(0.27, 0.1, 'AM', color='#6baed6', fontsize=60, transform=g.ax_col_dendrogram.transAxes)
 g.ax_col_dendrogram.text(0.765, 0.1, 'CM', color='#fd8d3c', fontsize=60, transform=g.ax_col_dendrogram.transAxes)
 
-# plt.savefig("../../figure/result1/AM和CM中各样本细胞类型比例热图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/AM和CM中各样本细胞类型比例热图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 

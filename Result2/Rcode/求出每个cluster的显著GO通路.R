@@ -1,4 +1,6 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+
+# setwd("The actual code path")
 
 rm(list = ls())
 
@@ -6,7 +8,7 @@ library(dplyr)
 library(clusterProfiler)
 library(org.Hs.eg.db)  
 
-markers <- read.csv("../data/source/melanocyte_subcluster_markers.csv")
+markers <- read.csv("../Rdata/melanocyte_subcluster_markers.csv")
 cluster_ids <- unique(markers$cluster)
 go_results_list <- list()
 cluster_go_summary <- data.frame()
@@ -57,7 +59,7 @@ for (cl in names(go_results_list)) {
   }
 }
 
-write.csv(all_go_filtered, file = "../data/result/GO显著通路汇总_p小于0.01.csv", row.names = FALSE)
-write.csv(cluster_go_summary, file = "../data/result/每个亚群最显著GO通路简表.csv", row.names = FALSE)
+write.csv(all_go_filtered, file = "../Rdata/GO显著通路汇总_p小于0.01.csv", row.names = FALSE)
+write.csv(cluster_go_summary, file = "../Rdata/每个亚群最显著GO通路简表.csv", row.names = FALSE)
 
  

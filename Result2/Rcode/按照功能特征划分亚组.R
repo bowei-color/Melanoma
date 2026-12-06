@@ -1,5 +1,6 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
+# setwd("The actual code path")
 
 
 rm(list = ls())
@@ -11,18 +12,18 @@ library(gridExtra)
 library(gtable)
 
 
-# seurat_obj <- readRDS("../data/source/melanocyte_subclusters.rds")
-# 
-# 
-# seurat_obj$subgroup <- factor(
-#   ifelse(seurat_obj$seurat_clusters %in% c(2, 9, 10, 14, 15), "Subgroup1",
-#          ifelse(seurat_obj$seurat_clusters %in% c(6, 8, 11, 16, 17), "Subgroup2",
-#                 ifelse(seurat_obj$seurat_clusters %in% c(0, 1, 3, 18), "Subgroup3",
-#                 ifelse(seurat_obj$seurat_clusters %in% c(4, 5, 19), "Subgroup4",
-#                        ifelse(seurat_obj$seurat_clusters %in% c(7, 12, 13), "Others", "Others")))))
-# )
-# 
-# saveRDS(seurat_obj, file = "../data/source/melanocyte_subgroup_clusters.rds")
+seurat_obj <- readRDS("../Rdata/melanocyte_subclusters.rds")
+
+
+seurat_obj$subgroup <- factor(
+  ifelse(seurat_obj$seurat_clusters %in% c(2, 9, 10, 14, 15), "Subgroup1",
+         ifelse(seurat_obj$seurat_clusters %in% c(6, 8, 11, 16, 17), "Subgroup2",
+                ifelse(seurat_obj$seurat_clusters %in% c(0, 1, 3, 18), "Subgroup3",
+                ifelse(seurat_obj$seurat_clusters %in% c(4, 5, 19), "Subgroup4",
+                       ifelse(seurat_obj$seurat_clusters %in% c(7, 12, 13), "Others", "Others")))))
+)
+
+saveRDS(seurat_obj, file = "../Rdata/melanocyte_subgroup_clusters.rds")
 
 
 # pathway_to_signature <- list(
@@ -42,7 +43,7 @@ library(gtable)
 
 
 
-heatmap_matrix_df <- read.csv("../data/result/ssgsea_cluster_heatmap_matrix1.csv", row.names = 1)
+heatmap_matrix_df <- read.csv("../Rdata/ssgsea_cluster_heatmap_matrix1.csv", row.names = 1)
 colnames(heatmap_matrix_df) <- gsub("^X", "C", colnames(heatmap_matrix_df))
 
 gsva_matrix1 <- as.matrix(heatmap_matrix_df)
@@ -50,7 +51,7 @@ gsva_matrix1 <- as.matrix(heatmap_matrix_df)
 
 
 
-df <- read.csv("../data/source/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
+df <- read.csv("../Rdata/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
 
 # 映射 Functional_Category 到 Signature 名称
 category_to_signature <- c(
@@ -109,7 +110,7 @@ colors <- colorRampPalette(c("blue", "white", "red"))(100)
 
 
 
-pdf("../figure/每个功能每个亚组的ssGSEA评分.pdf", width = 14, height = 6)
+pdf("../Figure/每个功能每个亚组的ssGSEA评分.pdf", width = 14, height = 6)
 
 
 pheatmap(gsva_matrix1,

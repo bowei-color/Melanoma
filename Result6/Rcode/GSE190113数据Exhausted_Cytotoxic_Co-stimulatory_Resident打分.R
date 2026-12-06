@@ -1,4 +1,7 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result6/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+
+# setwd("The actual code path")
+
 
 
 rm(list = ls())
@@ -16,7 +19,7 @@ signature_list <- list(
 )
 
 # 读取数据
-data <- read.csv("E:/工作/论文/黑色素瘤/code/MelanomaAMCM/MelanomaAMCM/data/result3/source/GSE190113_label_data.csv")
+data <- read.csv("../Pydata/GSE190113_label_data.csv")
 samples <- data[, 1]
 labels <- data[, 2]
 expr <- data[, -c(1, 2)]
@@ -48,15 +51,28 @@ adj_p_table <- p_table %>% mutate(adj_p_value = p.adjust(p_value, method = "fdr"
 # 合并 adjusted p 值回 plot_data
 plot_data <- merge(plot_data, adj_p_table, by = "Signature")
 
-
 # 保存结果
-# write.csv(plot_data, "../data/result/GSE190113数据Exhausted_Cytotoxic_Co-stimulatory_Resident打分.csv", row.names = FALSE)
+write.csv(plot_data, "../Rdata/GSE190113_data_Exhausted_Cytotoxic_Co-stimulatory_Resident打分.csv", row.names = FALSE)
+
+# merge 后 p_value.x 与 p_value.y 实为同一个原始 p，保留一列并改为明确名称
+plot_data <- plot_data %>%
+  rename(raw_p_value = p_value.x) %>%
+  select(-p_value.y)
+
+# 标注位置：按数据跨度留白，为两行标注预留顶部空间
+score_max <- max(plot_data$Score)
+score_span <- diff(range(plot_data$Score))
+y_upper <- score_max + score_span * 0.7
+label_y <- y_upper - score_span * 0.04
+
+label_df <- plot_data %>% group_by(Signature) %>% slice(1) %>% ungroup()
 
 # 绘图
 p <- ggplot(plot_data, aes(x = Signature, y = Score, fill = group)) +
   geom_violin(scale = "width", trim = FALSE, linewidth = 1) +
   geom_boxplot(width = 0.2, outlier.shape = NA, position = position_dodge(width = 0.9), linewidth = 1.2, show.legend = FALSE) +
   scale_fill_manual(values = c("AM" = "#f7c376", "CM" = "#6bb3c8")) +
+  scale_y_continuous(limits = c(NA, y_upper), expand = expansion(mult = c(0.02, 0))) +
   theme_bw(base_size = 16) +
   labs(x = "", y = "") +
   theme(
@@ -67,16 +83,19 @@ p <- ggplot(plot_data, aes(x = Signature, y = Score, fill = group)) +
     axis.ticks = element_line(size = 1.2, color = "black"),   # 坐标轴刻度线加粗
     axis.ticks.length = unit(0.4, "cm"),
     axis.text.x = element_text(angle = 0, size = 30, hjust = 0.5),
-    axis.text.y = element_text(size = 30),  
-    legend.title = element_blank(), 
+    axis.text.y = element_text(size = 30),
+    legend.title = element_blank(),
     legend.text = element_text(size = 30),
-    legend.position = "top"
+    legend.position = "top",
+    plot.margin = margin(t = 2, r = 10, b = 8, l = 10)
   ) +
   geom_text(
-    data = plot_data %>% group_by(Signature) %>% slice(1),
-    aes(x = Signature, y = max(Score) + 6, label = paste0("adjusted p = ", signif(adj_p_value, 3))),
+    data = label_df,
+    aes(x = Signature, y = .env$label_y,
+        label = paste0("raw p = ", signif(raw_p_value, 3),
+                       "\nadjusted p = ", signif(adj_p_value, 3))),
     inherit.aes = FALSE,
-    size = 8
+    size = 7.5, lineheight = 1.05, vjust = 1
   )
 
-ggsave("../figure/GSE190113状态评分小提琴图.pdf", plot = p, width = 7, height = 7, dpi = 600)
+ggsave("../Figure/GSE190113状态评分小提琴图.pdf", plot = p, width = 7, height = 7, dpi = 600)

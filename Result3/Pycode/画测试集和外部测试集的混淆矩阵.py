@@ -20,7 +20,7 @@ colors = ['#f7fbff', '#f5cea3']
 # 测试集
 # =============================================================================
 
-cm = pd.read_csv(f"../../data/result3/confunsion_matrix/{methods}_confusion_matrix.csv", index_col=0).values
+cm = pd.read_csv(f"../Pydata/{methods}_confusion_matrix.csv", index_col=0).values
 labels = ['AM', 'CM']
 
 cm_row_normalized = cm.astype('float') / cm.sum(axis=1, keepdims=True)
@@ -48,7 +48,7 @@ plt.ylabel('True Label', fontsize=80, labelpad=40)
 plt.tick_params(length=30, width=8, pad=20)
 plt.xticks(fontsize=70)
 plt.yticks(fontsize=70)
-plt.savefig(f"../../figure/result3/confusion_matrix/{methods}方法在测试集上的混淆矩阵.pdf", format="pdf", dpi=600, bbox_inches='tight')
+plt.savefig(f"../Figure/confusion_matrix/{methods}方法在测试集上的混淆矩阵.pdf", format="pdf", dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -57,7 +57,7 @@ plt.show()
 # 外部测试集
 # =============================================================================
 
-cm = pd.read_csv(f"../../data/result3/confunsion_matrix_external/{methods}_confusion_matrix_external.csv", index_col=0).values
+cm = pd.read_csv(f"../Pydata/{methods}_confusion_matrix_external.csv", index_col=0).values
 labels = ['AM', 'CM']
 
 cm_row_normalized = cm.astype('float') / cm.sum(axis=1, keepdims=True)
@@ -84,5 +84,5 @@ plt.ylabel('True Label', fontsize=80, labelpad=40)
 plt.tick_params(length=30, width=8, pad=20)
 plt.xticks(fontsize=70)
 plt.yticks(fontsize=70)
-plt.savefig(f"../../figure/result3/confusion_matrix/{methods}方法在外部测试集上的混淆矩阵.pdf", format="pdf", dpi=600, bbox_inches='tight')
+plt.savefig(f"../Figure/confusion_matrix/{methods}方法在外部测试集上的混淆矩阵.pdf", format="pdf", dpi=600, bbox_inches='tight')
 plt.show()

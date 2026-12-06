@@ -1,11 +1,12 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
+# setwd("The actual code path")
 
 rm(list = ls())
 
-go_data <- read.csv("../../result2/data/result/GO显著通路汇总_p小于0.01.csv")
+go_data <- read.csv("../../Result2/Rdata/GO显著通路汇总_p小于0.01.csv")
 
-df <- read.csv("../../result2/data/source/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
+df <- read.csv("../../Result2/Rdata/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
 
 category_to_signature <- c(
   Immune_Response = "Signature1",
@@ -36,7 +37,7 @@ for (sig in names(signature_map)) {
 }
 
 final_df <- do.call(rbind, result_list)
-write.csv(final_df, "../data/result/选定通路相关所有基因.csv", row.names = FALSE)
+write.csv(final_df, "../Rdata/选定通路相关所有基因.csv", row.names = FALSE)
 
 
 
@@ -45,7 +46,7 @@ genes_sig3_sig2 <- unique(final_df$Gene[final_df$Signature %in% c("Signature2")]
 genes_sig1_sig3 <- unique(final_df$Gene[final_df$Signature %in% c("Signature3")])
 genes_sig3_sig4 <- unique(final_df$Gene[final_df$Signature %in% c("Signature4")])
 
-write.csv(data.frame(Gene = genes_sig1_sig2), "../data/result/Signature1相关通路所有基因.csv", row.names = FALSE)
-write.csv(data.frame(Gene = genes_sig3_sig4), "../data/result/Signature2相关通路所有基因.csv", row.names = FALSE)
-write.csv(data.frame(Gene = genes_sig1_sig2), "../data/result/Signature3相关通路所有基因.csv", row.names = FALSE)
-write.csv(data.frame(Gene = genes_sig3_sig4), "../data/result/Signature4相关通路所有基因.csv", row.names = FALSE)
+write.csv(data.frame(Gene = genes_sig1_sig2), "../Rdata/Signature1相关通路所有基因.csv", row.names = FALSE)
+write.csv(data.frame(Gene = genes_sig3_sig4), "../Rdata/Signature2相关通路所有基因.csv", row.names = FALSE)
+write.csv(data.frame(Gene = genes_sig1_sig2), "../Rdata/Signature3相关通路所有基因.csv", row.names = FALSE)
+write.csv(data.frame(Gene = genes_sig3_sig4), "../Rdata/Signature4相关通路所有基因.csv", row.names = FALSE)

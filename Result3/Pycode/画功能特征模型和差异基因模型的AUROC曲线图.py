@@ -18,7 +18,7 @@ colors = ['#ebc847', '#58a04d', '#ef8d28', '#af7aa0', '#4f79a7', '#75b6b1', '#e0
 i = 0
 plt.figure(figsize=(20, 20))
 for name in model_names:
-    df = pd.read_csv(f"../../data/result3/auroc/roc_internal_{name}.csv")
+    df = pd.read_csv(f"../Pydata/roc_internal_{name}.csv")
     fpr, tpr, _ = roc_curve(df["y_true"], df["y_prob"])
     roc_auc = auc(fpr, tpr)
     plt.plot(fpr, tpr, label=f"{name} (AUC = {roc_auc:.3f})", color=colors[i], linewidth=6)
@@ -35,7 +35,7 @@ plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['bottom'].set_linewidth(8)
 plt.gca().spines['left'].set_linewidth(8)
 plt.legend(loc="lower right", fontsize=60, bbox_to_anchor=(1.2, 0))
-# plt.savefig("../../figure/result3/model在测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/model在测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -43,7 +43,7 @@ plt.show()
 i = 0
 plt.figure(figsize=(20, 20))
 for name in model_names:
-    df = pd.read_csv(f"../../data/result3/auroc/roc_internal_{name}_deg.csv")
+    df = pd.read_csv(f"../Pydata/roc_internal_{name}_deg.csv")
     fpr, tpr, _ = roc_curve(df["y_true"], df["y_prob"])
     roc_auc = auc(fpr, tpr)
     plt.plot(fpr, tpr, label=f"{name} (AUC = {roc_auc:.3f})", color=colors[i], linewidth=6)
@@ -60,14 +60,14 @@ plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['bottom'].set_linewidth(8)
 plt.gca().spines['left'].set_linewidth(8)
 plt.legend(loc="lower right", fontsize=60, bbox_to_anchor=(1.2, 0))
-# plt.savefig("../../figure/result3/model_deg在测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/model_deg在测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
 model_name = "LR"
 
-df = pd.read_csv(f"../../data/result3/auroc/roc_internal_{model_name}.csv")
-df_deg = pd.read_csv(f"../../data/result3/auroc/roc_internal_{model_name}_deg.csv")
+df = pd.read_csv(f"../Pydata/auroc/roc_internal_{model_name}.csv")
+df_deg = pd.read_csv(f"../Pydata/roc_internal_{model_name}_deg.csv")
 
 fpr, tpr, _ = roc_curve(df["y_true"], df["y_prob"])
 roc_auc = auc(fpr, tpr)
@@ -89,5 +89,5 @@ plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['bottom'].set_linewidth(8)
 plt.gca().spines['left'].set_linewidth(8)
 plt.legend(loc="lower right", fontsize=60, bbox_to_anchor=(1.2, 0))
-plt.savefig("../../figure/result3/model和model_deg在LR上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig("../Figure/model和model_deg在LR上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

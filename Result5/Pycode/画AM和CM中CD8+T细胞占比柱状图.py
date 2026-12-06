@@ -14,7 +14,7 @@ from matplotlib.patches import Patch
 # =============================================================================
 
 
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/CD8_T细胞亚群中_AM_CM占比统计.csv")
+data = pd.read_csv("../Rdata/CD8_T细胞亚群中_AM_CM占比统计.csv")
 
 pivot_df = data.pivot(index='group', columns='subtype', values='ratio')
 subtype_order = ["Naive CD8+ T", "Cytotoxic CD8+ T", "Exhausted CD8+ T"]
@@ -33,7 +33,7 @@ ax.spines['left'].set_linewidth(20)
 ax.spines['bottom'].set_linewidth(20)
 # plt.legend(loc='upper left', fontsize=160, frameon=False, borderaxespad=0, handlelength=1.5, handleheight=2, labelspacing=0.1, bbox_to_anchor=(1.01, 0.6))
 plt.legend(fontsize=0)
-plt.savefig("../../figure/result5/AM和CM中CD8+T细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig("../Figure/AM和CM中CD8+T细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -41,7 +41,7 @@ plt.show()
 # T细胞亚群占比
 # =============================================================================
 
-# all_data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/T细胞细分亚群中AM_CM占比统计.csv")
+# all_data = pd.read_csv("../Rdata/T细胞细分亚群中AM_CM占比统计.csv")
 
 # all_pivot_df = all_data.pivot(index='group', columns='subtype', values='ratio')
 # subtype_order = ["CD8+ T", "CD4Tmem", "Treg", "Th17", "NK-like"]
@@ -60,14 +60,14 @@ plt.show()
 # ax.spines['left'].set_linewidth(20)
 # ax.spines['bottom'].set_linewidth(20)
 # plt.legend(loc='upper left', fontsize=160, frameon=False, borderaxespad=0, handlelength=1.5, handleheight=2, labelspacing=0.1, bbox_to_anchor=(1.01, 0.7))
-# plt.savefig("../../figure/result5/AM和CM中T细胞细分亚群数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/AM和CM中T细胞细分亚群数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
 # plt.show()
 
 
 
 
 
-all_data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/T细胞细分亚群中AM_CM占比统计.csv")
+all_data = pd.read_csv("../Rdata/T细胞细分亚群中AM_CM占比统计.csv")
 
 all_pivot_df = all_data.pivot(index='group', columns='subtype', values='ratio')
 subtype_order = ["CD8+ T", "CD4Tmem", "Treg", "Th17", "NK-like"]
@@ -113,6 +113,6 @@ legend2 = ax.legend(handles=cd8_patches,
                     bbox_to_anchor=(1.01, 0.8))
 
 
-plt.savefig("../../figure/result5/AM和CM中T细胞细分亚群数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig("../Figure/AM和CM中T细胞细分亚群数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 

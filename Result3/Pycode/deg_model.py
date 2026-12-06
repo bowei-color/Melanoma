@@ -31,7 +31,7 @@ seed = 324
 
 print(seed)
 
-data = pd.read_csv("../../data/result3/source/GSE190113_deg_data.csv")
+data = pd.read_csv("../Pydata/GSE190113_deg_data.csv")
 
 
 print(data['label'].value_counts())
@@ -89,7 +89,7 @@ for name, model in models.items():
     print(f"{name:<20} {acc:6.3f} {prec:9.3f} {rec:9.3f} {f1:9.3f} {auc:8.3f} {pearson_corr:9.3f} {spearman_corr:9.3f}")
     
     
-test_data = pd.read_csv("../../data/result3/source/deg_external_final_data.csv")
+test_data = pd.read_csv("../Pydata/deg_external_final_data.csv")
 X_external = test_data.iloc[:, 1:]
 y_external = test_data.iloc[:, 0]
 X_external_scaled = scaler.transform(X_external)
@@ -111,47 +111,47 @@ for name, model in models.items():
     print(f"{name:<20} {acc:6.3f} {prec:9.3f} {rec:9.3f} {f1:9.3f} {auc:8.3f} {pearson_corr:9.3f} {spearman_corr:9.3f}")
 
 
-# internal_df = pd.DataFrame(internal_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
-# external_df = pd.DataFrame(external_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
+internal_df = pd.DataFrame(internal_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
+external_df = pd.DataFrame(external_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
 
-# cols_to_round = ["Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"]
-# internal_df[cols_to_round] = internal_df[cols_to_round].round(3)
-# external_df[cols_to_round] = external_df[cols_to_round].round(3)
-
-
-# internal_df.to_csv("../../data/result3/result/test_results_deg.csv", index=False)
-
-# external_df.to_csv("../../data/result3/result/external_test_results_deg.csv", index=False)
+cols_to_round = ["Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"]
+internal_df[cols_to_round] = internal_df[cols_to_round].round(3)
+external_df[cols_to_round] = external_df[cols_to_round].round(3)
 
 
+internal_df.to_csv("../Pydata/test_results_deg.csv", index=False)
 
-# for name, model in models.items():
-#     y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_test)
-#     df = pd.DataFrame({
-#         "y_true": y_test.values,
-#         "y_prob": y_prob
-#     })
-#     df.to_csv(f"../../data/result3/auroc/roc_internal_{name.replace(' ', '_')}_deg.csv", index=False)
-
-
-# for name, model in models.items():
-#     y_prob = model.predict_proba(X_external_scaled)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_external_scaled)
-#     df = pd.DataFrame({
-#         "y_true": y_external.values,
-#         "y_prob": y_prob
-#     })
-#     df.to_csv(f"../../data/result3/auroc/roc_external_{name.replace(' ', '_')}_deg.csv", index=False)
+external_df.to_csv("../Pydata/external_test_results_deg.csv", index=False)
 
 
 
+for name, model in models.items():
+    y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_test)
+    df = pd.DataFrame({
+        "y_true": y_test.values,
+        "y_prob": y_prob
+    })
+    df.to_csv(f"../Pydata/roc_internal_{name.replace(' ', '_')}_deg.csv", index=False)
 
 
-# for name, model in models.items():
-#     filename = f"../../data/result3/model/{name.replace(' ', '_')}_deg.pkl"
-#     joblib.dump(model, filename)
+for name, model in models.items():
+    y_prob = model.predict_proba(X_external_scaled)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_external_scaled)
+    df = pd.DataFrame({
+        "y_true": y_external.values,
+        "y_prob": y_prob
+    })
+    df.to_csv(f"../Pydata/roc_external_{name.replace(' ', '_')}_deg.csv", index=False)
 
 
-# joblib.dump(scaler, "../../data/result3/model/StandardScaler_deg.pkl")
+
+
+
+for name, model in models.items():
+    filename = f"../model/{name.replace(' ', '_')}_deg.pkl"
+    joblib.dump(model, filename)
+
+
+joblib.dump(scaler, "../model/StandardScaler_deg.pkl")
 
 
 

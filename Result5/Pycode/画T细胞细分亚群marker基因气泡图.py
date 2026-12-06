@@ -13,9 +13,9 @@ from sklearn.preprocessing import MinMaxScaler
 
 
 
-data = pd.read_csv("../../data/result5/source/T细胞细分亚群及其marker基因表.csv")
-ratio_df = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/T细胞各细分类型中标记基因的表达占比.csv", index_col=0)
-mean_df = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/T细胞各细分类型中标记基因的平均表达值.csv", index_col=0)
+data = pd.read_csv("../Pydata/T细胞细分亚群及其marker基因表.csv")
+ratio_df = pd.read_csv("../Rdata/T细胞各细分类型中标记基因的表达占比.csv", index_col=0)
+mean_df = pd.read_csv("../Rdata/T细胞各细分类型中标记基因的平均表达值.csv", index_col=0)
 
 
 scaler = MinMaxScaler()
@@ -93,5 +93,5 @@ ax.spines['bottom'].set_linewidth(6)
 ax.set_xlabel("")
 ax.set_ylabel("")
 ax.tick_params(length=15, width=6)
-plt.savefig('../../figure/result5/T细胞细分亚群marker基因气泡图.pdf', format='pdf', bbox_inches='tight', dpi=600)
+plt.savefig('../Figure/T细胞细分亚群marker基因气泡图.pdf', format='pdf', bbox_inches='tight', dpi=600)
 plt.show()

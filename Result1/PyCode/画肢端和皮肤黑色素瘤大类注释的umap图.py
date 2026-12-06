@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-df = pd.read_csv("../../data/result1/source/画肢端和皮肤黑色素瘤UMAP的数据.csv")
+df = pd.read_csv("../Pydata/画肢端和皮肤黑色素瘤UMAP的数据.csv")
 
 
 celltype_palette = {
@@ -54,8 +54,8 @@ ax.spines['left'].set_linewidth(8)
 ax.spines['bottom'].set_linewidth(8)
 
 plt.legend(bbox_to_anchor=(1.0, 0.95), loc="upper left", fontsize=60, frameon=False, markerscale=10)
-plt.savefig('../../figure/result1/肢端和皮肤黑色素瘤的Umap图.pdf', format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig('../Figure/肢端和皮肤黑色素瘤的Umap图.pdf', format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
-df[df['celltype']=='TCells']
+

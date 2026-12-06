@@ -13,7 +13,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result5/data/result/CD8+T细胞状态打分结果.csv")
+df = pd.read_csv("../Rdata/CD8+T细胞状态打分结果.csv")
 
 
 palette = {"AM": "#e7c161", "CM": "#3c87b2"}
@@ -79,7 +79,7 @@ for tick in ax.yaxis.get_major_ticks():
     tick.tick1line.set_markersize(20)
     tick.tick1line.set_markeredgewidth(6)
     tick.tick1line.set_color("black")
-plt.savefig("../../figure/result5/CD8+T细胞Exhausted评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+plt.savefig("../Figure/CD8+T细胞Exhausted评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 
@@ -139,7 +139,7 @@ for tick in ax.yaxis.get_major_ticks():
     tick.tick1line.set_markersize(20)
     tick.tick1line.set_markeredgewidth(6)
     tick.tick1line.set_color("black")
-plt.savefig("../../figure/result5/CD8+T细胞Cytotoxicity评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+plt.savefig("../Figure/CD8+T细胞Cytotoxicity评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 # =============================================================================
@@ -189,7 +189,7 @@ for tick in ax.yaxis.get_major_ticks():
     tick.tick1line.set_markersize(20)
     tick.tick1line.set_markeredgewidth(6)
     tick.tick1line.set_color("black")
-plt.savefig("../../figure/result5/CD8+T细胞Co-stimulatory评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+plt.savefig("../Figure/CD8+T细胞Co-stimulatory评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 
@@ -250,7 +250,7 @@ for tick in ax.yaxis.get_major_ticks():
     tick.tick1line.set_markersize(20)
     tick.tick1line.set_markeredgewidth(6)
     tick.tick1line.set_color("black")
-plt.savefig("../../figure/result5/CD8+T细胞Resident评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+plt.savefig("../Figure/CD8+T细胞Resident评分小提琴图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 

@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-test_data = pd.read_csv('../../data/result3/result/test_results.csv')
-test_deg_data = pd.read_csv('../../data/result3/result/test_results_deg.csv')
+test_data = pd.read_csv('../Pydata/test_results.csv')
+test_deg_data = pd.read_csv('../Pydata/test_results_deg.csv')
 
 
 
@@ -50,7 +50,7 @@ for i, method in enumerate(methods):
 legend = plt.legend(fontsize=70, loc='upper right', bbox_to_anchor=(0.9, 1.25))
 legend.get_frame().set_linewidth(0)  
 legend.get_frame().set_facecolor('none') 
-plt.savefig('../../figure/result3/model和model_deg在测试集上的Accuracy.pdf', format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig('../Figure/model和model_deg在测试集上的Accuracy.pdf', format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -80,5 +80,5 @@ for i, method in enumerate(methods):
 legend = plt.legend(fontsize=70, loc='upper right', bbox_to_anchor=(0.9, 1.25))
 legend.get_frame().set_linewidth(0)  
 legend.get_frame().set_facecolor('none') 
-plt.savefig('../../figure/result3/model和model_deg在测试集上的Auroc.pdf', format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig('../Figure/model和model_deg在测试集上的Auroc.pdf', format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

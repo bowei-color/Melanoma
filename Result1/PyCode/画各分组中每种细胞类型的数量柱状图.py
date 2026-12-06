@@ -14,7 +14,7 @@ desired_order = [
     'LECs', 'VascularECs', 'MastCells', 'SGCs', 'SMCs', 'SchwannCells', 'Adipocytes'
 ]
 
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result1/data/result/每种细胞类型中每个分组的细胞数量.csv")
+data = pd.read_csv("../Rdata/每种细胞类型中每个分组的细胞数量.csv")
 data = data.set_index('sample')
 data = data.loc[desired_order]
 
@@ -36,7 +36,7 @@ plt.gca().spines['top'].set_visible(False)
 plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['left'].set_linewidth(10)
 plt.gca().spines['bottom'].set_linewidth(10)
-plt.savefig('../../figure/result1/AM中每种细胞类型的数量柱状图.pdf', format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig('../Figure/AM中每种细胞类型的数量柱状图.pdf', format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -58,5 +58,5 @@ plt.gca().spines['top'].set_visible(False)
 plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['left'].set_linewidth(10)
 plt.gca().spines['bottom'].set_linewidth(10)
-plt.savefig('../../figure/result1/CM中每种细胞类型的数量柱状图.pdf', format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig('../Figure/CM中每种细胞类型的数量柱状图.pdf', format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

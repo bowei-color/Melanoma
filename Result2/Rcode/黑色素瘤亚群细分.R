@@ -1,12 +1,13 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
+# setwd("The actual code path")
 
 rm(list = ls())
 
 
 library(Seurat)
 
-seurat_obj <- readRDS("../../result1/data/result/seurat_annotated_obj.rds")
+seurat_obj <- readRDS("../../Result1/Rdata/seurat_annotated_obj.rds")
 
 # head(seurat_obj)
 
@@ -35,5 +36,5 @@ DimPlot(melano_obj, reduction = "tsne", group.by = "seurat_clusters", pt.size = 
 
 markers <- FindAllMarkers(melano_obj, only.pos = TRUE, min.pct = 0.25, logfc.threshold = 0.25)
 
-saveRDS(melano_obj, file = "../data/source/melanocyte_subclusters.rds")
-write.csv(markers, file = "../data/source/melanocyte_subcluster_markers.csv", row.names = FALSE)
+saveRDS(melano_obj, file = "../Rdata/melanocyte_subclusters.rds")
+write.csv(markers, file = "../Rdata/melanocyte_subcluster_markers.csv", row.names = FALSE)

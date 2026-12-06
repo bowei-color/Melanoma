@@ -1,5 +1,6 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
 
+# setwd("The actual code path")
 
 
 rm(list = ls())
@@ -8,12 +9,12 @@ rm(list = ls())
 library(pheatmap)
 
 
-heatmap_matrix_df <- read.csv("../data/result/Adjusted_ssGSEA_Matrix.csv", row.names = 1)
+heatmap_matrix_df <- read.csv("../Rdata/ssGSEA_Matrix.csv", row.names = 1)
 heatmap_matrix_df <- heatmap_matrix_df
 gsva_matrix1 <- as.matrix(heatmap_matrix_df)
 
 
-df <- read.csv("../../result2/data/source/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
+df <- read.csv("../../Result2/Rdata/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
 
 
 category_to_signature <- c(
@@ -42,7 +43,7 @@ signature <- sapply(rownames(gsva_matrix1), function(pathway) {
 annotation_row <- data.frame(Signature = signature)
 rownames(annotation_row) <- rownames(gsva_matrix1)
 
-sample_label_map <- read.csv("../data/result/bulk数据打分后样本和标签的对应关系.csv", row.names = 1)
+sample_label_map <- read.csv("../Rdata/bulk数据打分后样本和标签的对应关系.csv", row.names = 1)
 
 
 
@@ -81,7 +82,7 @@ colors <- colorRampPalette(c("blue", "white", "red"))(100)
 
 
 
-pdf("../figure/bulk数据每个功能的ssGSEA评分.pdf", width = 8, height = 6)
+pdf("../Figure/bulk数据每个功能的ssGSEA评分.pdf", width = 8, height = 6)
 
 pheatmap(gsva_matrix1,
          show_colnames = FALSE,

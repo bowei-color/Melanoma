@@ -9,8 +9,8 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-ssgsea_data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/data/result/Adjusted_ssGSEA_Matrix.csv", index_col=0)
-clinic_data = pd.read_csv("../../data/result6/source/GSE190113_clinical_data.csv")
+ssgsea_data = pd.read_csv("../../Result3/Rdata/ssGSEA_Matrix.csv", index_col=0)
+clinic_data = pd.read_csv("../Pydata/GSE190113_clinical_data.csv")
 clinic_data.insert(0, "Sample", ["Sample" + str(i + 1) for i in range(len(clinic_data))])
 clinic_data_filter = clinic_data[["Sample", "sample", "group"]]
 
@@ -65,5 +65,5 @@ for line in g.ax_row_dendrogram.collections:
     line.set_linewidth(4)
 plt.show()
 
-g.savefig("../../figure/result6/基于黑色素细胞功能的结果图/GSE190113数据按四个功能特征评分聚类结果图.pdf")
+g.savefig("../Figure/基于黑色素细胞功能的结果图/GSE190113数据按四个功能特征评分聚类结果图.pdf")
 

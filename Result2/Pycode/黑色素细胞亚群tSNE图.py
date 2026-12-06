@@ -9,7 +9,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/data/result/黑色素细胞亚群细分tsne数据.csv", index_col=0)
+df = pd.read_csv("../Rdata/黑色素细胞亚群细分tsne数据.csv", index_col=0)
 df["seurat_clusters"] = df["seurat_clusters"].astype(str)
 df["sample"] = df["sample"].str.replace(r"^.*?_", "", regex=True)
 
@@ -36,7 +36,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(loc="upper right", title="cluster", title_fontsize=80, fontsize=60,labelspacing=0.1, markerscale=3, handlelength=1, handleheight=1, bbox_to_anchor=(1.35, 1.1))
-plt.savefig("../../figure/result2/黑色素瘤亚群按照簇划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+plt.savefig("../Figure/黑色素瘤亚群按照簇划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -72,7 +72,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(loc="upper right", title="sample", title_fontsize=80, fontsize=80,labelspacing=0.1, markerscale=3,  handlelength=1, handleheight=1, bbox_to_anchor=(1.35, 0.8))
-plt.savefig("../../figure/result2/黑色素瘤亚群按照样本划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/黑色素瘤亚群按照样本划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -95,7 +95,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(loc="upper right", title="group", title_fontsize=80, fontsize=80,labelspacing=0.1, markerscale=3,  handlelength=1, handleheight=1, bbox_to_anchor=(1.4, 0.8))
-plt.savefig("../../figure/result2/黑色素瘤亚群按照分组划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/黑色素瘤亚群按照分组划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()
 
 
@@ -125,5 +125,5 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(loc="upper right", title="subgroup", title_fontsize=80, fontsize=80,labelspacing=0.1, markerscale=3,  handlelength=1, handleheight=1, bbox_to_anchor=(1.6, 0.8))
-plt.savefig("../../figure/result2/黑色素瘤亚群按照功能亚组划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/黑色素瘤亚群按照功能亚组划分tSNE图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

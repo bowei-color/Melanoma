@@ -12,8 +12,8 @@ import numpy as np
 
 model = "LR"
 
-test_data = pd.read_csv('../../data/result3/result/external_test_results.csv')
-test_deg_data = pd.read_csv('../../data/result3/result/external_test_results_deg.csv')
+test_data = pd.read_csv('../Pydata/external_test_results.csv')
+test_deg_data = pd.read_csv('../Pydata/external_test_results_deg.csv')
 
 test_filter = test_data[test_data["Model"]==model]
 test_deg_filter = test_deg_data[test_deg_data["Model"]==model]
@@ -50,5 +50,5 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(fontsize=60, frameon=False, borderaxespad=0, bbox_to_anchor=(0.16, 1), loc='upper left')
-plt.savefig(f"../../figure/result3/{model}方法外部测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig(f"../Figure/{model}方法外部测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()

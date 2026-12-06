@@ -12,7 +12,7 @@ import numpy as np
 import matplotlib.cm as cm
 from matplotlib.patches import FancyArrowPatch
 
-file_path = "E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/data/result/各样本中各黑色素细胞功能特征占比.csv"
+file_path = "../Rdata/各样本中各黑色素细胞功能特征占比.csv"
 data = pd.read_csv(file_path)
 data['sample'] = data['sample'].str.replace(r'^.*?_', '', regex=True)
 data['subgroup'] = data['subgroup'].str.replace('Subgroup', 'Signature')
@@ -80,6 +80,6 @@ for i, (group, group_data) in enumerate(sample_groups):
     ax.text(group_mean_position, y_position + 0.02, group, horizontalalignment='center', fontsize=30)
 
 ax.legend(title='Signature', title_fontsize=30, bbox_to_anchor=(1.02, 0.9), loc='upper left', fontsize=25)
-plt.savefig('../../figure/result2/黑色素细胞中各功能特征占比.pdf', format='pdf', bbox_inches='tight', dpi=600)
+plt.savefig('../Figure/黑色素细胞中各功能特征占比.pdf', format='pdf', bbox_inches='tight', dpi=600)
 plt.show()
 

@@ -12,7 +12,7 @@ desired_order = [
     "TCells", "BCells", "MPs", "Keratinocytes", "Melanocytes", "Fibroblasts",
     "LECs", "VascularECs", "MastCells", "SGCs", "SMCs", "SchwannCells", "Adipocytes"
 ]
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result1/data/result/每种细胞类型中每个分组的细胞数量.csv")
+data = pd.read_csv("../Rdata/每种细胞类型中每个分组的细胞数量.csv")
 data = data.set_index("sample")
 data = data.loc[desired_order]
 data_prop = data.div(data.sum(axis=1), axis=0)
@@ -39,5 +39,5 @@ ax.spines['right'].set_linewidth(20)
 ax.spines['left'].set_linewidth(20)
 ax.spines['bottom'].set_linewidth(20)
 plt.legend(loc='upper left', fontsize=120, frameon=False, borderaxespad=0, handlelength=1.5, handleheight=2, labelspacing=0.1, bbox_to_anchor=(1.01, 0.6))
-plt.savefig("../../figure/result1/每种细胞类型中各分组的细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/每种细胞类型中各分组的细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

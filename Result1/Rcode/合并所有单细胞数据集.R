@@ -1,75 +1,4 @@
 
-# rm(list = ls())
-# 
-# 
-# library(Seurat)
-# library(dplyr)
-# 
-# 
-# path_am <- "E:/工作/论文/黑色素瘤/数据/现有结果黑素瘤/cellranger/"
-# path_cm_zty1 <- "E:/工作/论文/黑色素瘤/数据/现有结果黑素瘤/cellranger/"
-# path_cm_geo <- "E:/工作/论文/黑色素瘤/数据/收集的数据/GSE215120/"
-# 
-# # 样本列表
-# am_samples <- c("WBZ1", "FGQI", "HYM1", "LY1", "SL1")
-# cm_samples_geo <- c("GSM6622299_CM1", "GSM6622300_CM2", "GSM6622301_CM3")
-# cm_zty1 <- "ZTY1"
-# 
-# # 读取 AM 样本
-# seurat_am_list <- lapply(am_samples, function(name) {
-#   path <- file.path(path_am, paste0(name, "-filtered_feature_bc_matrix.h5"))
-#   counts <- Read10X_h5(path)
-#   obj <- CreateSeuratObject(counts = counts, project = name)
-#   obj$sample <- name
-#   obj$group <- "AM"
-#   return(obj)
-# })
-# names(seurat_am_list) <- am_samples
-# 
-# # 读取 CM GEO 样本
-# seurat_cm_list_geo <- lapply(cm_samples_geo, function(name) {
-#   path <- file.path(path_cm_geo, paste0(name, "_filtered_feature_bc_matrix.h5"))
-#   counts <- Read10X_h5(path)
-#   obj <- CreateSeuratObject(counts = counts, project = name)
-#   obj$sample <- name
-#   obj$group <- "CM"
-#   return(obj)
-# })
-# names(seurat_cm_list_geo) <- cm_samples_geo
-# 
-# # 读取 ZTY1 样本
-# path_zty1 <- file.path(path_cm_zty1, paste0(cm_zty1, "-filtered_feature_bc_matrix.h5"))
-# counts_zty1 <- Read10X_h5(path_zty1)
-# seurat_zty1 <- CreateSeuratObject(counts = counts_zty1, project = "ZTY1")
-# seurat_zty1$sample <- "ZTY1"
-# seurat_zty1$group <- "CM"
-# 
-# # 合并所有样本
-# seurat_cm_list <- c(seurat_cm_list_geo, list(ZTY1 = seurat_zty1))
-# all_samples <- c(seurat_am_list, seurat_cm_list)
-# 
-# # 预处理
-# all_samples <- lapply(all_samples, function(obj) {
-#   obj <- NormalizeData(obj)
-#   obj <- FindVariableFeatures(obj, nfeatures = 2000)
-#   return(obj)
-# })
-# 
-# # 整合特征 + PCA
-# features <- SelectIntegrationFeatures(all_samples, nfeatures = 2000)
-# all_samples <- lapply(all_samples, function(x) {
-#   x <- ScaleData(x, features = features, verbose = FALSE)
-#   x <- RunPCA(x, features = features, verbose = FALSE)
-#   return(x)
-# })
-# 
-# # 整合
-# anchors <- FindIntegrationAnchors(object.list = all_samples, anchor.features = features)
-# seurat_integrated <- IntegrateData(anchorset = anchors)
-# saveRDS(seurat_integrated, file = "E:/工作/论文/黑色素瘤/数据/单细胞数据整合结果/seurat_integrated.rds")
-
-
-
 rm(list = ls())
 
 library(Seurat)
@@ -84,9 +13,9 @@ s.genes <- cc.genes.updated.2019$s.genes
 g2m.genes <- cc.genes.updated.2019$g2m.genes
 
 # 设置路径
-path_am <- "E:/工作/论文/黑色素瘤/数据/现有结果黑素瘤/cellranger/"
-path_cm_zty1 <- "E:/工作/论文/黑色素瘤/数据/现有结果黑素瘤/cellranger/"
-path_cm_geo <- "E:/工作/论文/黑色素瘤/数据/收集的数据/GSE215120/"
+path_am <- "../Rdata(znode)/cellranger/"
+path_cm_zty1 <- "../Rdata(znode)/cellranger/"
+path_cm_geo <- "../Rdata(znode)/GSE215120/"
 
 am_samples <- c("WBZ1", "FGQI", "HYM1", "LY1", "SL1")
 cm_samples_geo <- c("GSM6622299_CM1", "GSM6622300_CM2", "GSM6622301_CM3")
@@ -189,7 +118,7 @@ seurat_merged[["RNA"]]@layers <- seurat_merged[["RNA"]]@layers[keep_layers]
 
 
 # 保存结果
-# saveRDS(seurat_merged, file = "E:/工作/论文/黑色素瘤/code/MelanomaRcode/result1/data/result/seurat_integrated.rds")
+saveRDS(seurat_merged, file = "../Rdata/seurat_integrated.rds")
 
 
 

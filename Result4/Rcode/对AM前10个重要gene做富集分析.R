@@ -1,4 +1,7 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result4/code")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+
+# setwd("The actual code path")
+
 
 
 rm(list = ls())
@@ -8,7 +11,7 @@ library(org.Hs.eg.db)
 library(tidyverse)
 
 # 读取基因数据
-df <- read.csv("E:/工作/论文/黑色素瘤/code/MelanomaAMCM/MelanomaAMCM/data/result4/result/shapley解释得到的AM重要特征_averages.csv")
+df <- read.csv("../Pydata/shapley解释得到的AM重要特征_averages.csv")
 gene_symbols <- df$genesymbol %>% na.omit()
 
 # 转换为 Entrez ID
@@ -32,7 +35,7 @@ barplot(ego, showCategory = 10, title = "GO BP Enrichment", font.size = 14)
 
 dotplot(ego, showCategory = 10, title = "GO BP Enrichment", font.size = 14)
 
-pdf("../figure/AM前10个基因重要基因GO富集气泡图.pdf",  width = 10, height = 10)
+pdf("../Figure/AM前10个基因重要基因GO富集气泡图.pdf",  width = 10, height = 10)
 dotplot(ego, showCategory = 10, font.size  = 22) + 
   ggtitle("Top 10 important genes for AM")+
   theme(
@@ -47,4 +50,4 @@ dev.off()
 
 
 ego_df <- as.data.frame(ego)
-write.csv(ego_df, "../data/result/AM重要基因_GO富集结果.csv", row.names = FALSE)
+write.csv(ego_df, "../Pydata/AM重要基因_GO富集结果.csv", row.names = FALSE)

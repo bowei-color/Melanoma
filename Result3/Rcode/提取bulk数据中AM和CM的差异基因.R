@@ -1,11 +1,13 @@
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+
+# setwd("The actual code path")
 
 rm(list = ls())
 
 
 library(limma)
 
-data <- read.csv("E:/工作/论文/黑色素瘤/code/MelanomaAMCM/MelanomaAMCM/data/result3/source/GSE190113_data.csv")
+data <- read.csv("../Pydata/GSE190113_data.csv")
 
 
 
@@ -24,7 +26,7 @@ res_sig <- res[order(res$adj.P.Val), ][1:78, ]
 
 res_sig$gene <- rownames(res_sig)
 write.csv(res_sig[, c("gene", setdiff(colnames(res_sig), "gene"))],
-          "../data/result/GSE190113中AM和CM差异基因_top78.csv",
+          "../Rdata/GSE190113中AM和CM差异基因_top78.csv",
           row.names = FALSE)
 
 

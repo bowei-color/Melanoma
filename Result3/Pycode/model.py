@@ -34,8 +34,8 @@ seed = 2565
 print(seed)
 
 
-data = pd.read_csv("../../data/result3/source/GSE190113_final_data.csv")
-external_test_data = pd.read_csv("../../data/result3/source/external_final_data.csv")
+data = pd.read_csv("../Pydata/GSE190113_final_data.csv")
+external_test_data = pd.read_csv("../Pydata/external_final_data.csv")
 
 X = data.iloc[:, 1:]
 y = data.iloc[:, 0]
@@ -112,95 +112,95 @@ for name, model in models.items():
     print(f"{name:<20} {acc:6.3f} {prec:9.3f} {rec:9.3f} {f1:9.3f} {auc:8.3f} {pearson_corr:9.3f} {spearman_corr:9.3f}")
     
 
-# internal_df = pd.DataFrame(internal_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
+internal_df = pd.DataFrame(internal_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
 
-# external_df = pd.DataFrame(external_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
+external_df = pd.DataFrame(external_results, columns=["Model", "Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"])
 
-# cols_to_round = ["Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"]
-# internal_df[cols_to_round] = internal_df[cols_to_round].round(3)
-# external_df[cols_to_round] = external_df[cols_to_round].round(3)
-
-
-
-# mel_data = pd.read_csv("../../data/result3/source/mel_tsam_liang_2017_data.csv")
-# skcm_data = pd.read_csv("../../data/result3/source/skcm_mskcc_2014_external_data.csv")
-# gse215119_data = pd.read_csv("../../data/result3/source/GSE215119_external_data.csv")
-# X_mel = mel_data.iloc[:, 1:]
-# y_mel = mel_data.iloc[:, 0]
-
-# X_skcm = skcm_data.iloc[:, 1:]
-# y_skcm = skcm_data.iloc[:, 0]
-
-# X_gse = gse215119_data.iloc[:, 1:]
-# y_gse = gse215119_data.iloc[:, 0]
-
-# X_mel_scaled = scaler.transform(X_mel)
-# X_skcm_scaled = scaler.transform(X_skcm)
-# X_gse_scaled = scaler.transform(X_gse)
-# X_gse_recovered = scaler.inverse_transform(X_gse_scaled)
-
-
-# X_external_all = np.vstack([X_mel_scaled, X_skcm_scaled, X_gse_recovered])
-# y_external_all = np.hstack([y_mel.values, y_skcm.values, y_gse])
-
-
-# X_external_all_df = pd.DataFrame(X_external_all, columns=X_mel.columns)
-# X_external_all_df.insert(0, "label", y_external_all)
-
-# X_external_scaled = X_external_all_df.iloc[:, 1:]
-# y_external = X_external_all_df.iloc[:, 0]
-
-
-# X_external_scaled = X_gse_scaled
-# y_external = y_gse
-
-
-# internal_df.to_csv("../../data/result3/result/test_results.csv", index=False)
-# external_df.to_csv("../../data/result3/result/external_test_results.csv", index=False)
+cols_to_round = ["Accuracy", "Precision", "Recall", "F1-Score", "AUC", "Pearson", "Spearman"]
+internal_df[cols_to_round] = internal_df[cols_to_round].round(3)
+external_df[cols_to_round] = external_df[cols_to_round].round(3)
 
 
 
-# for name, model in models.items():
-#     y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_test)
-#     df = pd.DataFrame({
-#         "y_true": y_test.values,
-#         "y_prob": y_prob
-#     })
-#     df.to_csv(f"../../data/result3/auroc/roc_internal_{name.replace(' ', '_')}.csv", index=False)
+mel_data = pd.read_csv("../Pydata/mel_tsam_liang_2017_external_data.csv")
+skcm_data = pd.read_csv("../Pydata/skcm_mskcc_2014_external_data.csv")
+gse215119_data = pd.read_csv("../Pydata/GSE215119_external_data.csv")
+X_mel = mel_data.iloc[:, 1:]
+y_mel = mel_data.iloc[:, 0]
+
+X_skcm = skcm_data.iloc[:, 1:]
+y_skcm = skcm_data.iloc[:, 0]
+
+X_gse = gse215119_data.iloc[:, 1:]
+y_gse = gse215119_data.iloc[:, 0]
+
+X_mel_scaled = scaler.transform(X_mel)
+X_skcm_scaled = scaler.transform(X_skcm)
+X_gse_scaled = scaler.transform(X_gse)
+X_gse_recovered = scaler.inverse_transform(X_gse_scaled)
 
 
-# for name, model in models.items():
-#     y_prob = model.predict_proba(X_external_scaled)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_external_scaled)
-#     df = pd.DataFrame({
-#         "y_true": y_external.values,
-#         "y_prob": y_prob
-#     })
-#     df.to_csv(f"../../data/result3/auroc/roc_external_{name.replace(' ', '_')}.csv", index=False)
+X_external_all = np.vstack([X_mel_scaled, X_skcm_scaled, X_gse_recovered])
+y_external_all = np.hstack([y_mel.values, y_skcm.values, y_gse])
+
+
+X_external_all_df = pd.DataFrame(X_external_all, columns=X_mel.columns)
+X_external_all_df.insert(0, "label", y_external_all)
+
+X_external_scaled = X_external_all_df.iloc[:, 1:]
+y_external = X_external_all_df.iloc[:, 0]
+
+
+X_external_scaled = X_gse_scaled
+y_external = y_gse
+
+
+internal_df.to_csv("../Pydata/test_results.csv", index=False)
+external_df.to_csv("../Pydata/external_test_results.csv", index=False)
 
 
 
-# for name, model in models.items():
-#     y_pred = model.predict(X_test)
-#     cm = confusion_matrix(y_test, y_pred)
-#     cm_df = pd.DataFrame(cm, index=['True_0', 'True_1'], columns=['Pred_0', 'Pred_1'])
-#     cm_df.to_csv(f"../../data/result3/confunsion_matrix/{name.replace(' ', '_')}_confusion_matrix.csv")
+for name, model in models.items():
+    y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_test)
+    df = pd.DataFrame({
+        "y_true": y_test.values,
+        "y_prob": y_prob
+    })
+    df.to_csv(f"../Pydata/roc_internal_{name.replace(' ', '_')}.csv", index=False)
+
+
+for name, model in models.items():
+    y_prob = model.predict_proba(X_external_scaled)[:, 1] if hasattr(model, "predict_proba") else model.predict(X_external_scaled)
+    df = pd.DataFrame({
+        "y_true": y_external.values,
+        "y_prob": y_prob
+    })
+    df.to_csv(f"../Pydata/roc_external_{name.replace(' ', '_')}.csv", index=False)
 
 
 
-# for name, model in models.items():
-#     y_pred = model.predict(X_external_scaled)
-#     cm = confusion_matrix(y_external, y_pred)
-#     cm_df = pd.DataFrame(cm, index=['True_0', 'True_1'], columns=['Pred_0', 'Pred_1'])
-#     cm_df.to_csv(f"../../data/result3/confunsion_matrix_external/{name.replace(' ', '_')}_confusion_matrix_external.csv")
+for name, model in models.items():
+    y_pred = model.predict(X_test)
+    cm = confusion_matrix(y_test, y_pred)
+    cm_df = pd.DataFrame(cm, index=['True_0', 'True_1'], columns=['Pred_0', 'Pred_1'])
+    cm_df.to_csv(f"../Pydata/{name.replace(' ', '_')}_confusion_matrix.csv")
 
 
 
-# for name, model in models.items():
-#     filename = f"../../data/result3/model/{name.replace(' ', '_')}1.pkl"
-#     joblib.dump(model, filename)
+for name, model in models.items():
+    y_pred = model.predict(X_external_scaled)
+    cm = confusion_matrix(y_external, y_pred)
+    cm_df = pd.DataFrame(cm, index=['True_0', 'True_1'], columns=['Pred_0', 'Pred_1'])
+    cm_df.to_csv(f"../Pydata/{name.replace(' ', '_')}_confusion_matrix_external.csv")
 
 
-# joblib.dump(scaler, "../../data/result3/model/StandardScaler1.pkl")
+
+for name, model in models.items():
+    filename = f"../model/{name.replace(' ', '_')}1.pkl"
+    joblib.dump(model, filename)
+
+
+joblib.dump(scaler, "../model/StandardScaler1.pkl")
 
 
 

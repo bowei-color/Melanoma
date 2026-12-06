@@ -13,8 +13,8 @@ from sklearn.metrics import roc_curve, auc
 
 model_name = "LR"
 
-df = pd.read_csv(f"../../data/result3/auroc/roc_external_{model_name}.csv")
-df_deg = pd.read_csv(f"../../data/result3/auroc/roc_external_{model_name}_deg.csv")
+df = pd.read_csv(f"../Pydata/roc_external_{model_name}.csv")
+df_deg = pd.read_csv(f"../Pydata/roc_external_{model_name}_deg.csv")
 
 fpr, tpr, _ = roc_curve(df["y_true"], df["y_prob"])
 roc_auc = auc(fpr, tpr)
@@ -36,5 +36,5 @@ plt.gca().spines['right'].set_visible(False)
 plt.gca().spines['bottom'].set_linewidth(8)
 plt.gca().spines['left'].set_linewidth(8)
 plt.legend(loc="lower right", fontsize=60, bbox_to_anchor=(1.2, 0))
-plt.savefig("../../figure/result3/LR方法在外部测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/LR方法在外部测试集上的auroc曲线图.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

@@ -10,8 +10,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import fcluster
 
-ssgsea_data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result3/data/result/Adjusted_ssGSEA_Matrix.csv", index_col=0)
-clinic_data = pd.read_csv("../../data/result6/source/GSE190113_clinical_data.csv")
+ssgsea_data = pd.read_csv("../../Result3/Rdata/ssGSEA_Matrix.csv", index_col=0)
+clinic_data = pd.read_csv("../Pydata/GSE190113_clinical_data.csv")
 clinic_data.insert(0, "Sample", ["Sample" + str(i + 1) for i in range(len(clinic_data))])
 clinic_data_filter = clinic_data[["Sample", "sample", "group"]]
 
@@ -34,8 +34,8 @@ data_scaled = data_only.sub(data_only.mean(axis=1), axis=0).div(data_only.std(ax
 
 
 data_scaled.index = sample_ids
-# data_scaled.to_csv("../../data/result6/result/CM按四个功能特征聚类后的按行归一化结果数据.csv")
-# data_scaled = pd.read_csv("../../data/result6/result/CM按四个功能特征聚类后的按行归一化结果数据.csv", index_col=0)
+# data_scaled.to_csv("../Pydata/CM按四个功能特征聚类后的按行归一化结果数据.csv")
+# data_scaled = pd.read_csv("../Pydata/CM按四个功能特征聚类后的按行归一化结果数据.csv", index_col=0)
 
 
 sns.set(font_scale=0.8)
@@ -54,7 +54,7 @@ g = sns.clustermap(data_scaled,
 
 linkage_matrix = g.dendrogram_row.linkage
 cluster_labels = pd.Series(fcluster(linkage_matrix, t=2, criterion='maxclust'), index=data_scaled.index)
-cluster_labels.to_csv("../../data/result6/result/CM四个功能特征聚类结果.csv")
+# cluster_labels.to_csv("../Pydata/CM四个功能特征聚类结果.csv")
 row_colors = cluster_labels.map({1: "#e7c161", 2: "#3c87b2"})
 
 
@@ -97,7 +97,7 @@ for line in g.ax_row_dendrogram.collections:
     line.set_linewidth(4)
 plt.show()
 
-g.savefig("../../figure/result6/基于黑色素细胞功能的结果图/CM按四个功能特征评分聚类结果图.pdf")
+g.savefig("../Figure/基于黑色素细胞功能的结果图/CM按四个功能特征评分聚类结果图.pdf")
 
 
 

@@ -12,7 +12,7 @@ desired_celltype_order = [
     'TCells', 'BCells', 'MPs', 'Keratinocytes', 'Melanocytes', 'Fibroblasts',
     'LECs', 'VascularECs', 'MastCells', 'SGCs', 'SMCs', 'SchwannCells', 'Adipocytes'
 ]
-data = pd.read_csv("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result1/data/result/每个分组中各细胞类型的细胞数量.csv")
+data = pd.read_csv("../Rdata/每个分组中各细胞类型的细胞数量.csv")
 data = data.set_index('sample')
 data = data[desired_celltype_order]
 celltypes = data.columns.tolist()
@@ -37,7 +37,7 @@ celltype_colors = {
 
 colors = [celltype_colors.get(sample, '#cccccc') for sample in celltypes]
 data_prop = data.div(data.sum(axis=1), axis=0)
-data_prop.to_csv("../../data/result1/result/AM和CM中各细胞类型的数量占比.csv")
+# data_prop.to_csv("../Pydata/AM和CM中各细胞类型的数量占比.csv")
 ax = data_prop.plot(kind='bar', stacked=True, color=colors, width=0.8, figsize=(20, 40))
 plt.xticks(rotation=0, fontsize=100)
 plt.yticks(fontsize=100)
@@ -49,5 +49,5 @@ ax.spines['right'].set_linewidth(10)
 ax.spines['left'].set_linewidth(10)
 ax.spines['bottom'].set_linewidth(10)
 plt.legend(bbox_to_anchor=(1.1, 0.93), loc='upper left', frameon=False, borderaxespad=0, handlelength=1.2, handleheight=1.7, labelspacing=0.1,  fontsize=100)
-# plt.savefig("../../figure/result1/各分组中每种细胞类型的细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
+# plt.savefig("../Figure/各分组中每种细胞类型的细胞数量占比.pdf", format='pdf', dpi=600, bbox_inches='tight')
 plt.show()

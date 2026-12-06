@@ -14,7 +14,7 @@ import numpy as np
 # 画测试集的Accuracy和Auroc
 # =============================================================================
 
-test_data = pd.read_csv('../../data/result3/result/test_results.csv')
+test_data = pd.read_csv('../Pydata/test_results.csv')
 test_data = test_data.rename(columns={"AUC": "Auroc"})
 metrics = ['Accuracy', 'Auroc']
 models = test_data['Model'].tolist()
@@ -39,7 +39,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(6)
 plt.gca().spines["bottom"].set_linewidth(6)
 plt.legend(fontsize=60, frameon=False, borderaxespad=0, bbox_to_anchor=(1.02, 0.9), loc='upper left')
-# plt.savefig("../../figure/result3/测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 
@@ -48,7 +48,7 @@ plt.show()
 # =============================================================================
 
 
-external_test_results = pd.read_csv('../../data/result3/result/external_test_results.csv')
+external_test_results = pd.read_csv('../Pydata/external_test_results.csv')
 external_test_results = external_test_results.rename(columns={"AUC": "Auroc"})
 metrics = ['Accuracy', 'Auroc']
 models = external_test_results['Model'].tolist()
@@ -73,7 +73,7 @@ plt.gca().spines["right"].set_visible(False)
 plt.gca().spines["left"].set_linewidth(8)
 plt.gca().spines["bottom"].set_linewidth(8)
 plt.legend(fontsize=60, frameon=False, borderaxespad=0, bbox_to_anchor=(1.02, 0.9), loc='upper left')
-# plt.savefig("../../figure/result3/外部测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
+# plt.savefig("../Figure/外部测试集Accuracy和Auroc柱状图.pdf", format="pdf", dpi=600, bbox_inches="tight")
 plt.show()
 
 

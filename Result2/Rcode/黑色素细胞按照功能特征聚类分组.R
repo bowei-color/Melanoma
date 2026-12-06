@@ -1,5 +1,6 @@
 
-setwd("E:/工作/论文/黑色素瘤/code/MelanomaRcode/result2/code/")
+setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
+# setwd("The actual code path")
 
 
 rm(list = ls())
@@ -11,12 +12,12 @@ library(org.Hs.eg.db)
 library(pheatmap)
 library(dplyr)
 
-go_data <- read.csv("../data/result/GO显著通路汇总_p小于0.01.csv")
+go_data <- read.csv("../Rdata/GO显著通路汇总_p小于0.01.csv")
 
 
 
 
-df <- read.csv("../data/source/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
+df <- read.csv("../Rdata/代表性功能通路_用于ssGSEA.csv", stringsAsFactors = FALSE)
 
 df$Signature <- dplyr::recode(df$Functional_Category,
                               Immune_Response = "Signature1",
@@ -46,7 +47,7 @@ for (signature_name in list(Signature1, Signature2, Signature3, Signature4)) {
   gene_modules[[paste("Signature", signature_index, sep="")]] <- signature_genes
 }
 
-seurat_obj <- readRDS("../data/source/melanocyte_subgroup_clusters.rds")
+seurat_obj <- readRDS("../Rdata/melanocyte_subgroup_clusters.rds")
 expr_matrix <- GetAssayData(seurat_obj, slot = "data")
 
 
@@ -77,11 +78,11 @@ rownames(ssgsea_scores_matrix) <- sub(".*_", "", rownames(ssgsea_scores_matrix))
 
 normalized_scores_matrix <- t(scale(t(ssgsea_scores_matrix)))
 
-# write.csv(normalized_scores_matrix, "E:/工作/论文/黑色素瘤/code/Melanoma/data/Result2/黑色素细胞每个样本的ssGSEA功能评分.csv", row.names = TRUE)
-# write.csv(ssgsea_scores_matrix, "E:/工作/论文/黑色素瘤/code/Melanoma/data/Result2/黑色素细胞每个样本的ssGSEA功能评分（未标准化）.csv", row.names = TRUE)
+# write.csv(normalized_scores_matrix, "../Rdata/黑色素细胞每个样本的ssGSEA功能评分.csv", row.names = TRUE)
+# write.csv(ssgsea_scores_matrix, "../Rdata/黑色素细胞每个样本的ssGSEA功能评分（未标准化）.csv", row.names = TRUE)
 
 
-# scores_matrix_read <- read.csv("E:/工作/论文/黑色素瘤/code/Melanoma/data/Result2/黑色素细胞每个样本的ssGSEA功能评分（未标准化）.csv", row.names = 1)
+# scores_matrix_read <- read.csv("../Rdata/黑色素细胞每个样本的ssGSEA功能评分（未标准化）.csv", row.names = 1)
 
 
 # cluster_annotation <- data.frame(
@@ -93,7 +94,7 @@ normalized_scores_matrix <- t(scale(t(ssgsea_scores_matrix)))
 #   Cluster = c(C1 = "#E41A1C", C2 = "#377EB8")  # 红蓝配色
 # )
 
-# pdf("../figure/黑色素细胞各样本按照功能聚类分组.pdf", width = 8, height = 6)
+# pdf("../Figure/黑色素细胞各样本按照功能聚类分组.pdf", width = 8, height = 6)
 
 
 
